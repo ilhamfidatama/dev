@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Todo App</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>My Todo List</h1>
+
+  <div style="text-align: center; margin-bottom: 15px;">
+    <button type="button" id="testApiBtn" style="background: #2196F3; padding: 8px 16px;">Test API Greeting</button>
+  </div>
+
+  <form class="add-form" id="addForm">
+    <input
+      type="text"
+      id="todoInput"
+      placeholder="What do you need to do?"
+      required
+    >
+    <button type="submit">Add</button>
+  </form>
+
+  <ul id="todoList"></ul>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const step = urlParams.get('step') || '0';
+    const script = document.createElement('script');
+    script.src = `app.js?step=${step}`;
+    document.body.appendChild(script);
+  </script>
+</body>
+</html>
